@@ -1,6 +1,7 @@
 (function () {
   document.documentElement.classList.add("js");
   const view = document.getElementById("view");
+  if (!("onpageswap" in window)) view.classList.add("fade"); // sin transición nativa entre páginas: fundido de reserva
 
   /* iconos de reserva por si un logo no carga */
   const ICONS = {
