@@ -460,3 +460,112 @@ p, li, dd { text-wrap: pretty; }
 .about-text p, .lead, .page-body p, .card-body p, .panel p, .steps p, .phase p, .setup-list li, .ab-list li { font-weight: 600; }
 .site-header .tabs a { font-weight: 700; }
 h3, .g-line strong { font-weight: 700; }
+
+/* cabecera: más viva (subrayado que crece, brillo, barra de progreso y compactado al hacer scroll) */
+.site-header { transition: padding .4s cubic-bezier(.22, .61, .36, 1), background .4s ease, box-shadow .4s ease, border-color .4s ease; }
+.site-header.scrolled { padding-top: .42rem; padding-bottom: .42rem; background: rgba(14, 10, 8, .95); border-bottom-color: var(--line-strong); box-shadow: 0 10px 28px rgba(0, 0, 0, .45); }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--accent), #f3d595); transform: scaleX(var(--p, 0)); transform-origin: left; pointer-events: none; }
+.brand { transition: color .3s ease, text-shadow .3s ease, letter-spacing .4s cubic-bezier(.22, .61, .36, 1); }
+.brand:hover { color: #f3d595; letter-spacing: .085em; text-shadow: 0 0 20px rgba(226, 191, 122, .5); }
+.tabs a { position: relative; transition: color .25s ease, text-shadow .25s ease; }
+.tabs a.active { border-bottom-color: transparent; }
+.tabs a::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: .1rem; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: center; transition: transform .4s cubic-bezier(.22, .61, .36, 1); }
+.tabs a:hover, .tabs a:focus-visible { color: var(--gold); text-shadow: 0 0 16px rgba(226, 191, 122, .4); }
+.tabs a:hover::after, .tabs a:focus-visible::after, .tabs a.active::after { transform: scaleX(1); }
+.menu-toggle { transition: background .25s ease, border-color .25s ease, color .25s ease; }
+.menu-toggle:hover { background: rgba(201, 164, 92, .14); border-color: var(--gold); }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 960px) { .site-header.open .tabs { animation: menu-in .3s cubic-bezier(.22, .61, .36, 1) both; } }
+@media (prefers-reduced-motion: reduce) { .site-header, .brand, .tabs a, .tabs a::after { transition: none; } .site-header.open .tabs { animation: none; } }
+
+/* animaciones sutiles: entrada de títulos, escalonado, brillos y pequeños desplazamientos */
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes draw-line { from { clip-path: inset(0 50% 0 50%); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+.page-head h1, .hero h1 { animation: rise-in .8s cubic-bezier(.22, .61, .36, 1) .05s both; }
+.page-head .divider, .about-text .divider { animation: draw-line .9s cubic-bezier(.22, .61, .36, 1) .3s both; }
+.page-head .lead, .hero .eyebrow, .hero .tagline { animation: rise-in .8s cubic-bezier(.22, .61, .36, 1) .35s both; }
+.divider i { transition: transform .6s cubic-bezier(.22, .61, .36, 1); }
+h1:hover + .divider i, h2:hover + .divider i { transform: rotate(225deg) scale(1.25); }
+
+/* los elementos de una misma fila entran uno detrás de otro */
+.reveal:nth-child(2) { transition-delay: .08s; }
+.reveal:nth-child(3) { transition-delay: .16s; }
+.reveal:nth-child(4) { transition-delay: .24s; }
+.reveal:nth-child(5) { transition-delay: .32s; }
+.reveal:nth-child(n+6) { transition-delay: .38s; }
+
+/* tarjetas de reels */
+.card .video { transition: filter .5s ease; }
+.card:hover .video { filter: brightness(1.1) saturate(1.05); }
+.card:hover .play span { box-shadow: 0 0 0 3px rgba(14, 10, 8, .55), 0 0 0 4px var(--accent), 0 0 26px rgba(226, 191, 122, .5); }
+.tags li { transition: background .3s ease, transform .3s ease; }
+.tags li:hover { background: #e2bf7a; transform: translateY(-1px); }
+.scenes li:hover { transform: translateY(-1px); }
+
+/* lista de juegos y viñetas */
+.gamelist li { transition: background .3s ease, transform .35s cubic-bezier(.22, .61, .36, 1); }
+.gamelist li:hover { transform: translateX(4px); }
+.g-line strong { transition: color .3s ease; }
+.gamelist li:hover .g-line strong { color: var(--gold); }
+.ab-list li::before { transition: transform .35s cubic-bezier(.22, .61, .36, 1); }
+.ab-list li:hover::before { transform: rotate(45deg) scale(1.5); }
+.steps li, .setup-list li { transition: transform .35s cubic-bezier(.22, .61, .36, 1); }
+.steps li:hover, .setup-list li:hover { transform: translateX(3px); }
+
+/* cuadros */
+.glance, .panel, .phase { transition: border-color .4s ease, box-shadow .4s ease; }
+.glance:hover, .panel:hover, .phase:hover { border-color: var(--line-strong); box-shadow: 0 10px 28px rgba(0, 0, 0, .3); }
+.to-top { transition: opacity .3s, transform .3s, background .2s, box-shadow .3s; }
+.to-top:hover { box-shadow: 0 0 18px rgba(226, 191, 122, .35); transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-head h1, .hero h1, .page-head .divider, .about-text .divider, .page-head .lead, .hero .eyebrow, .hero .tagline { animation: none; }
+  .reveal { transition-delay: 0s !important; }
+  .gamelist li:hover, .steps li:hover, .setup-list li:hover, .tags li:hover, .scenes li:hover { transform: none; }
+}
+
+/* más animaciones sutiles */
+@keyframes slow-zoom { from { transform: scale(1); } to { transform: scale(1.05); } }
+@keyframes drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.06) translate3d(-1.2%, -.8%, 0); } }
+@keyframes glow-pulse { 0%, 100% { box-shadow: 0 0 0 rgba(226, 191, 122, 0); } 50% { box-shadow: 0 0 12px rgba(226, 191, 122, .5); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+
+/* foto de la portada y fondos: movimiento muy lento, casi imperceptible */
+.hero { overflow: hidden; }
+.hero-media { animation: slow-zoom 22s ease-in-out infinite alternate; transform-origin: 70% 50%; }
+@media (min-width: 721px) {
+  body[data-page="portfolio"]::before, body[data-page="workflow"]::before { animation: drift 30s ease-in-out infinite alternate; will-change: transform; }
+}
+
+/* iconos de contacto: entran escalonados */
+.badges .badge { animation: pop-in .6s cubic-bezier(.22, .61, .36, 1) both; }
+.badges .badge:nth-child(1) { animation-delay: .5s; }
+.badges .badge:nth-child(2) { animation-delay: .62s; }
+.badges .badge:nth-child(3) { animation-delay: .74s; }
+.badges .badge:nth-child(4) { animation-delay: .86s; }
+
+/* rombo de los separadores: late despacio */
+.divider i { animation: glow-pulse 5s ease-in-out infinite; }
+
+/* botón principal: brillo que cruza al pasar el ratón */
+.linkbtn { position: relative; overflow: hidden; }
+.linkbtn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .28), transparent); transform: skewX(-18deg); transition: left .7s cubic-bezier(.22, .61, .36, 1); pointer-events: none; }
+.linkbtn:hover::after { left: 130%; }
+
+/* formulario: la etiqueta se ilumina al escribir */
+.contact-form label { transition: color .25s ease; }
+.contact-form label:focus-within { color: #f3d595; }
+
+/* enlaces del pie y del menú móvil */
+.site-footer { transition: color .3s ease; }
+.site-footer:hover { color: var(--soft); }
+
+/* los separadores de las secciones se dibujan al llegar a ellas (navegadores compatibles) */
+@supports (animation-timeline: view()) {
+  main section h2 + .divider { animation: draw-line linear both; animation-timeline: view(); animation-range: entry 5% entry 70%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media, body[data-page="portfolio"]::before, body[data-page="workflow"]::before, .badges .badge, .divider i, main section h2 + .divider { animation: none !important; }
+  .linkbtn::after { display: none; }
+}
