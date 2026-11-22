@@ -71,12 +71,51 @@
   const items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); setTimeout(() => en.target.classList.add("done"), 1700); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     items.forEach((el) => io.observe(el));
   } else {
-    items.forEach((el) => el.classList.add("in"));
+    items.forEach((el) => el.classList.add("in", "done"));
   }
+  // lo que ya está visible al cargar también pasa a "done" (hover sin retrasos)
+  setTimeout(() => document.querySelectorAll(".reveal.in").forEach((el) => el.classList.add("done")), 1700);
+
+  /* miniaturas de vídeo: aparecen con fundido cuando cargan */
+  document.querySelectorAll(".video[data-thumb]").forEach((box) => {
+    const im = new Image();
+    im.onload = () => box.classList.add("loaded");
+    im.onerror = () => box.classList.add("loaded");
+    im.src = box.dataset.thumb;
+  });
+
+  /* tarjetas: inclinación suave y brillo que siguen al cursor (solo ratón, sin reducir movimiento) */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    view.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        card.style.setProperty("--ry", ((x - 0.5) * 7).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - y) * 5).toFixed(2) + "deg");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  /* cabecera: compacta al bajar y barra de progreso de lectura */
+  let tick = false;
+  function headerScroll() {
+    tick = false;
+    const y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    header.classList.toggle("scrolled", y > 30);
+    header.style.setProperty("--p", max > 0 ? Math.min(y / max, 1).toFixed(3) : "0");
+  }
+  window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(headerScroll); } }, { passive: true });
+  headerScroll();
 
   /* botón de volver arriba */
   const top = document.getElementById("to-top");
