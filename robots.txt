@@ -20,4 +20,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://albertosaezmusic.netlify.app/sitemap.xml
+Sitemap: https://albertosaezmusic.com/sitemap.xml
