@@ -1,3 +1,5 @@
 /setup /workflow-setup/ 301
 /workflow /workflow-setup/ 301
 /about.html /about/ 301
+/others /contact/ 301
+/others/ /contact/ 301
