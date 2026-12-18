@@ -698,3 +698,11 @@ body[data-page="contact"] .page-head { background: rgba(14, 10, 8, .45); }
 .testimonial figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 body[data-page="workflow"]::before { background: url("bg-daw.jpg") center top / cover no-repeat; }
 body[data-page="workflow"]::after { background: linear-gradient(90deg, rgba(14,10,8,0.8) 0%, rgba(14,10,8,0.62) 100%), var(--noise); }
+
+/* v10: el fondo continua por toda la pagina (sin cortes) */
+body[data-page="about"]::before { opacity: 1; background: url("setup-bg-b.jpg") center 60% / cover no-repeat; }
+body[data-page="about"]::after {
+  background: linear-gradient(90deg, rgba(14, 10, 8, .84) 0%, rgba(14, 10, 8, .72) 60%, rgba(14, 10, 8, .6) 100%), var(--noise);
+}
+body[data-page="about"] main { text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
+body[data-page="about"] .band.alt, body[data-page="contact"] .band.alt { background: none; border-color: var(--line); }
