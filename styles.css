@@ -689,3 +689,12 @@ body[data-page="contact"] .page-head { background: rgba(14, 10, 8, .45); }
 .contact-alt .alt-links { display: flex; gap: 1.4rem; }
 .contact-alt a { color: var(--gold); border-bottom: 1px solid rgba(201, 164, 92, .55); text-decoration: none; transition: color .2s, border-color .2s; }
 .contact-alt a:hover { color: #f3d595; border-color: #f3d595; }
+
+
+/* v9 */
+.testimonial { margin: 0; max-width: 820px; }
+.testimonial blockquote { margin: .4rem 0 1rem; padding: 0; font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.55; color: var(--text); font-style: italic; }
+.testimonial figcaption { color: var(--gold); letter-spacing: .06em; font-family: var(--display); font-size: .95rem; }
+.testimonial figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+body[data-page="workflow"]::before { background: url("bg-daw.jpg") center top / cover no-repeat; }
+body[data-page="workflow"]::after { background: linear-gradient(90deg, rgba(14,10,8,0.8) 0%, rgba(14,10,8,0.62) 100%), var(--noise); }
